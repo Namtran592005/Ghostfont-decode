@@ -6,23 +6,24 @@ This repository contains the original Ghost Font test video, motion-based decodi
 
 ## Original video
 
-Click the thumbnail to open the original Ghost Font video:
-
-[![Open the original Ghost Font video](top_medians.png)](ghostfont.mp4)
-
-[Open or download the original video](ghostfont.mp4)
+[Open or download the original Ghost Font video](ghostfont.mp4)
 
 ## Decoded result
 
 The clearest reconstruction uses 7 frames spaced 2 source frames apart. The window starts at frame 132, around 4.41 seconds, and the text layer is aligned at +4.00 pixels per sample.
 
-![Recovered text: HELLO HUMAN](text_median.png)
+<table>
+<tr>
+<td align="center"><img src="text_median.png" width="420" alt="Recovered text: HELLO HUMAN"></td>
+<td align="center"><img src="top_medians.png" width="420" alt="Top median reconstructions"></td>
+</tr>
+<tr>
+<td align="center"><img src="mask.png" width="300" alt="Text motion mask"></td>
+<td align="center"><img src="composite.png" width="300" alt="Recovered text composited on the reference frame"></td>
+</tr>
+</table>
 
-The mask and composite used for the reconstruction are also available:
-
-![Text motion mask](mask.png)
-
-![Recovered text composited on the reference frame](composite.png)
+The first row shows the clearest text reconstruction and the top median candidates. The second row shows the smaller motion mask and the composite result.
 
 ## Run the decoder
 
@@ -46,6 +47,7 @@ The tool aligns short frame windows at candidate velocities, uses temporal stabi
 - `ghostfont.mp4`: original Ghost Font video.
 - `short_window_recover.py`: optimized decoder.
 - `text_median.png`: clearest recovered image.
+- `top_medians.png`: median reconstruction candidates.
 - `mask.png`: text-layer motion mask.
 - `composite.png`: recovered text over the reference frame.
 - `analysis-findings.md`: analysis log.
