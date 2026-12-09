@@ -1,33 +1,53 @@
 # Ghostfont decode
 
-Repository lưu video Ghost Font, mã nguồn giải mã bằng chuyển động theo thời gian và các ảnh phục hồi cho kết quả **HELLO HUMAN**.
+[Tiếng Việt](README.vi.md)
 
-## Kết quả
+This repository contains the original Ghost Font test video, motion-based decoding tools, and the recovered result: **HELLO HUMAN**.
 
-Dùng 7 frame, cách nhau 2 frame, bắt đầu tại frame 132 (khoảng 4,41 giây). Lớp chữ được căn chỉnh với vận tốc `+4.00` pixel cho mỗi bước lấy mẫu. Ảnh rõ nhất nằm trong `assets/decoded/text_median.png`.
+## Original video
 
-## Chạy công cụ
+<video controls width="720">
+  <source src="ghostfont.mp4" type="video/mp4">
+  Your browser does not support embedded video. [Download the original video](ghostfont.mp4).
+</video>
 
-Cài dependency:
+[Open or download the original video](ghostfont.mp4)
+
+## Decoded result
+
+The clearest reconstruction uses 7 frames spaced 2 source frames apart. The window starts at frame 132, around 4.41 seconds, and the text layer is aligned at +4.00 pixels per sample.
+
+![Recovered text: HELLO HUMAN](text_median.png)
+
+The mask and composite used for the reconstruction are also available:
+
+![Text motion mask](mask.png)
+
+![Recovered text composited on the reference frame](composite.png)
+
+## Run the decoder
+
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Chạy phục hồi:
+Run the short-window recovery tool:
 
 ```bash
-python code/short_window_recover.py assets/source/ghostfont.mp4 \\
+python short_window_recover.py ghostfont.mp4 \
   --stride 2 --count 7 --out recovered
 ```
 
-Công cụ quét các cửa sổ ngắn và các vận tốc chuyển động. Nó dùng độ ổn định theo thời gian để lấy vùng chuyển động nhỏ của chữ, rồi ghép trung vị các frame đã căn chỉnh.
+The tool aligns short frame windows at candidate velocities, uses temporal stability to isolate the smaller moving text layer, and reconstructs the text with a median stack.
 
-## Tệp chính
+## Files
 
-- `assets/source/ghostfont.mp4`: video Ghost Font nguồn.
-- `code/short_window_recover.py`: công cụ phục hồi tối ưu.
-- `assets/decoded/text_median.png`: ảnh chữ đã phục hồi.
-- `assets/decoded/composite.png`: ảnh ghép vùng chữ lên frame tham chiếu.
-- `assets/decoded/mask.png`: mặt nạ vùng chuyển động chữ.
-- `analysis-findings.md`: nhật ký phân tích.
+- `ghostfont.mp4`: original Ghost Font video.
+- `short_window_recover.py`: optimized decoder.
+- `text_median.png`: clearest recovered image.
+- `mask.png`: text-layer motion mask.
+- `composite.png`: recovered text over the reference frame.
+- `analysis-findings.md`: analysis log.
+- `README.vi.md`: Vietnamese README.
