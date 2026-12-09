@@ -6,10 +6,9 @@ This repository contains the original Ghost Font test video, motion-based decodi
 
 ## Original video
 
-<video controls width="720">
-  <source src="ghostfont.mp4" type="video/mp4">
-  Your browser does not support embedded video. [Download the original video](ghostfont.mp4).
-</video>
+Click the thumbnail to open the original Ghost Font video:
+
+[![Open the original Ghost Font video](top_medians.png)](ghostfont.mp4)
 
 [Open or download the original video](ghostfont.mp4)
 
@@ -36,7 +35,7 @@ pip install -r requirements.txt
 Run the short-window recovery tool:
 
 ```bash
-python short_window_recover.py ghostfont.mp4 \
+python short_window_recover.py ghostfont.mp4 \\
   --stride 2 --count 7 --out recovered
 ```
 
